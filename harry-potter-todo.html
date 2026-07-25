@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>⚡ 每周任务簿</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  padding: 42px 28px 60px;
+  color: #d4c5a9;
+  font-family: 'Crimson Text', 'PingFang SC', 'Microsoft YaHei', serif;
+  background:
+    radial-gradient(ellipse at 20% 50%, rgba(139, 69, 19, 0.15) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 20%, rgba(218, 165, 32, 0.08) 0%, transparent 50%),
+    linear-gradient(180deg, #0a0a0f 0%, #1a1426 30%, #1c1520 60%, #0f0d12 100%);
+  background-attachment: fixed;
+  position: relative;
+}
+
+/* 星空闪烁效果 */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-image:
+    radial-gradient(2px 2px at 10% 20%, rgba(255,255,255,0.8), transparent),
+    radial-gradient(2px 2px at 30% 60%, rgba(255,255,255,0.5), transparent),
+    radial-gradient(1px 1px at 50% 10%, rgba(255,255,255,0.7), transparent),
+    radial-gradient(2px 2px at 70% 40%, rgba(255,215,0,0.6), transparent),
+    radial-gradient(1px 1px at 90% 80%, rgba(255,255,255,0.5), transparent),
+    radial-gradient(2px 2px at 15% 85%, rgba(255,255,255,0.4), transparent),
+    radial-gradient(1px 1px at 45% 45%, rgba(255,215,0,0.5), transparent),
+    radial-gradient(2px 2px at 80% 70%, rgba(255,255,255,0.6), transparent),
+    radial-gradient(1px 1px at 25% 35%, rgba(255,255,255,0.5), transparent),
+    radial-gradient(2px 2px at 60% 90%, rgba(218,165,32,0.4), transparent);
+  pointer-events: none;
+  z-index: 0;
+  animation: twinkle 4s ease-in-out infinite alternate;
+}
+
+@keyframes twinkle {
+  0% { opacity: 0.6; }
+  100% { opacity: 1; }
+}
+
+/* 主容器 - 羊皮纸卷轴效果 */
+.app {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 42px;
+  border-radius: 8px;
+  background:
+    linear-gradient(135deg, rgba(45, 35, 25, 0.95) 0%, rgba(35, 28, 20, 0.92) 50%, rgba(40, 32, 22, 0.95) 100%);
+  box-shadow:
+    0 0 60px rgba(218, 165, 32, 0.08),
+    0 25px 80px rgba(0, 0, 0, 0.6),
+    inset 0 0 80px rgba(139, 90, 43, 0.06);
+  border: 2px solid rgba(218, 165, 32, 0.25);
+  position: relative;
+  z-index: 1;
+}
+
+/* 羊皮纸纹理叠加 */
+.app::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  border-radius: 6px;
+}
+
+/* 标题区域 */
+.page-title {
+  margin: 0;
+  text-align: center;
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 36px;
+  font-weight: 900;
+  letter-spacing: 6px;
+  color: #daa520;
+  text-shadow:
+    0 0 20px rgba(218, 165, 32, 0.4),
+    0 2px 4px rgba(0, 0, 0, 0.8),
+    0 0 40px rgba(218, 165, 32, 0.15);
+  position: relative;
+}
+
+.page-title::before {
+  content: '⚡';
+  display: block;
+  font-size: 24px;
+  margin-bottom: 8px;
+  animation: sparkle 2s ease-in-out infinite;
+}
+
+@keyframes sparkle {
+  0%, 100% { transform: scale(1) rotate(0deg); opacity: 1; }
+  50% { transform: scale(1.2) rotate(10deg); opacity: 0.7; }
+}
+
+/* 周导航 */
+.week-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  margin: 16px 0 4px;
+}
+
+.week-nav button {
+  padding: 8px 16px;
+  border: 1px solid rgba(218, 165, 32, 0.35);
+  border-radius: 6px;
+  color: #daa520;
+  background: rgba(218, 165, 32, 0.08);
+  font-family: 'Crimson Text', serif;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  letter-spacing: 1px;
+}
+
+.week-nav button:hover {
+  color: #ffd700;
+  background: rgba(218, 165, 32, 0.18);
+  border-color: rgba(218, 165, 32, 0.6);
+  box-shadow: 0 0 15px rgba(218, 165, 32, 0.2);
+  transform: translateY(-1px);
+}
+
+#weekDisplay {
+  min-width: 158px;
+  color: #b89b6a;
+  text-align: center;
+  font-size: 14px;
+  font-family: 'Crimson Text', serif;
+  letter-spacing: 1px;
+}
+
+.subtitle {
+  margin: 13px 0 0;
+  color: #8b7760;
+  text-align: center;
+  font-size: 13px;
+  letter-spacing: .6px;
+  font-style: italic;
+}
+
+/* 周任务板 */
+.week-board {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0,1fr));
+  gap: 20px;
+  padding-top: 32px;
+  position: relative;
+  z-index: 1;
+}
+
+/* 每日卡片 - 四学院配色 */
+.day-card {
+  --accent: #daa520;
+  --accent-deep: #b8860b;
+  --glow: rgba(218, 165, 32, 0.12);
+  position: relative;
+  min-height: 287px;
+  padding: 22px 16px 16px;
+  border: 1px solid rgba(218, 165, 32, 0.2);
+  border-radius: 12px;
+  background: linear-gradient(160deg,
+    rgba(30, 24, 18, 0.9) 0%,
+    rgba(38, 30, 22, 0.85) 50%,
+    rgba(28, 22, 16, 0.9) 100%);
+  box-shadow:
+    0 8px 24px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(218, 165, 32, 0.08);
+  transition: all 0.3s ease;
+  overflow: hidden;
+}
+
+.day-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  opacity: 0.6;
+}
+
+.day-card:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    0 12px 32px rgba(0, 0, 0, 0.5),
+    0 0 20px var(--glow),
+    inset 0 1px 0 rgba(218, 165, 32, 0.12);
+  border-color: rgba(218, 165, 32, 0.35);
+}
+
+/* 周一到周日 - 全部使用明亮可见的颜色 */
+.day-card:nth-child(1) { --accent: #c0392b; --accent-deep: #e74c3c; --glow: rgba(231, 76, 60, 0.2); } /* 周一 红 */
+.day-card:nth-child(2) { --accent: #f39c12; --accent-deep: #f1c40f; --glow: rgba(241, 196, 15, 0.2); } /* 周二 金黄 */
+.day-card:nth-child(3) { --accent: #ecb939; --accent-deep: #ffd700; --glow: rgba(255, 215, 0, 0.12); } /* 周三 黄 */
+.day-card:nth-child(4) { --accent: #e74c3c; --accent-deep: #ff6b6b; --glow: rgba(255, 107, 107, 0.2); } /* 周四 红色 */
+.day-card:nth-child(5) { --accent: #f1c40f; --accent-deep: #f9ca24; --glow: rgba(249, 202, 36, 0.15); } /* 周五 金黄 */
+.day-card:nth-child(6) { --accent: #ffd700; --accent-deep: #ffe066; --glow: rgba(255, 224, 102, 0.15); } /* 周六 亮黄 */
+.day-card:nth-child(7) { --accent: #ff4757; --accent-deep: #ff6b81; --glow: rgba(255, 107, 129, 0.2); } /* 周日 珊瑚红 */
+
+.sunday-side-art {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  min-height: 287px;
+  padding: 8px 4px 0;
+  overflow: hidden;
+}
+
+.sunday-side-art video,
+.sunday-side-art img {
+  display: block;
+  max-width: 100%;
+  max-height: 320px;
+  object-fit: contain;
+}
+
+/* 日标题 */
+.day-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 16px;
+  position: relative;
+  z-index: 1;
+}
+
+.day-name {
+  margin: 0;
+  color: var(--accent);
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-shadow: 0 0 10px var(--glow);
+}
+
+.day-date {
+  display: block;
+  margin-top: 3px;
+  color: rgba(180, 160, 130, 0.55);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0;
+  font-family: 'Crimson Text', serif;
+}
+
+.task-count {
+  color: rgba(218, 165, 32, 0.6);
+  font-size: 12px;
+  white-space: nowrap;
+  font-family: 'Crimson Text', serif;
+}
+
+/* 任务列表 */
+.task-list {
+  min-height: 128px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  position: relative;
+  z-index: 1;
+}
+
+.task-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(218, 165, 32, 0.08);
+}
+
+.task-item:last-child {
+  border-bottom: 0;
+}
+
+.task-check {
+  appearance: none;
+  -webkit-appearance: none;
+  flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+  margin: 2px 0 0;
+  border: 1.5px solid var(--accent-deep);
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.3);
+  cursor: pointer;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.task-check:hover {
+  box-shadow: 0 0 8px var(--glow);
+}
+
+.task-check:checked {
+  background: var(--accent-deep);
+  border-color: var(--accent);
+}
+
+.task-check:checked::after {
+  content: '✓';
+  display: block;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 17px;
+  text-align: center;
+  text-shadow: 0 0 4px rgba(255, 255, 255, 0.4);
+}
+
+.task-text {
+  flex: 1;
+  min-width: 0;
+  color: #d4c5a9;
+  font-size: 14px;
+  line-height: 1.5;
+  outline: none;
+  word-break: break-word;
+  cursor: text;
+  font-family: 'Crimson Text', serif;
+  transition: color 0.3s ease;
+}
+
+.task-item.done .task-text {
+  color: rgba(150, 130, 100, 0.5);
+  text-decoration: line-through;
+  text-decoration-thickness: 1.5px;
+  text-decoration-color: rgba(218, 165, 32, 0.3);
+}
+
+.task-text:focus {
+  border-radius: 5px;
+  background: rgba(218, 165, 32, 0.06);
+  box-shadow: 0 0 0 2px rgba(218, 165, 32, 0.15);
+}
+
+.empty-tip {
+  padding-top: 10px;
+  color: rgba(140, 120, 90, 0.4);
+  font-size: 13px;
+  font-style: italic;
+  font-family: 'Crimson Text', serif;
+}
+
+/* 添加行 */
+.add-row {
+  display: flex;
+  gap: 7px;
+  margin-top: 14px;
+  position: relative;
+  z-index: 1;
+}
+
+.task-input {
+  min-width: 0;
+  flex: 1;
+  padding: 9px 12px;
+  border: 1px solid rgba(218, 165, 32, 0.2);
+  border-radius: 8px;
+  outline: none;
+  color: #d4c5a9;
+  background: rgba(0, 0, 0, 0.25);
+  font-family: 'Crimson Text', serif;
+  font-size: 13px;
+  transition: all 0.3s ease;
+}
+
+.task-input::placeholder {
+  color: rgba(160, 140, 110, 0.35);
+  font-style: italic;
+}
+
+.task-input:focus {
+  border-color: rgba(218, 165, 32, 0.5);
+  box-shadow: 0 0 12px rgba(218, 165, 32, 0.1);
+  background: rgba(0, 0, 0, 0.35);
+}
+
+.add-btn {
+  flex: 0 0 auto;
+  padding: 0 14px;
+  border: 1px solid rgba(218, 165, 32, 0.35);
+  border-radius: 8px;
+  color: #daa520;
+  background: linear-gradient(135deg, rgba(218, 165, 32, 0.15) 0%, rgba(184, 134, 11, 0.1) 100%);
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 12px;
+  cursor: pointer;
+  letter-spacing: 1px;
+  transition: all 0.3s ease;
+}
+
+.add-btn:hover {
+  filter: brightness(1.15);
+  background: linear-gradient(135deg, rgba(218, 165, 32, 0.25) 0%, rgba(184, 134, 11, 0.18) 100%);
+  box-shadow: 0 0 15px rgba(218, 165, 32, 0.2);
+  transform: translateY(-1px);
+}
+
+.hint {
+  margin: 30px 0 0;
+  color: #6b5c48;
+  font-size: 12px;
+  text-align: center;
+  font-style: italic;
+  font-family: 'Crimson Text', serif;
+  position: relative;
+  z-index: 1;
+}
+
+/* 装饰性分隔线 */
+.hint::before,
+.hint::after {
+  content: '✦';
+  margin: 0 10px;
+  color: rgba(218, 165, 32, 0.25);
+}
+
+/* ====== 响应式 ====== */
+@media (max-width: 980px) {
+  .week-board { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+}
+
+@media (max-width: 700px) {
+  body { padding: 20px 14px 38px; }
+  .app { padding: 28px 18px; border-radius: 12px; }
+  .week-board { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; padding-top: 24px; }
+  .day-card, .sunday-side-art { min-height: 250px; }
+  .day-card { padding: 18px 13px 13px; }
+  .page-title { font-size: 26px; letter-spacing: 3px; }
+}
+
+@media (max-width: 430px) {
+  .week-board { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<main class="app">
+  <h1 class="page-title">每周任务簿</h1>
+  <nav class="week-nav" aria-label="周导航">
+    <button id="prevWeek">← 上周</button>
+    <button id="thisWeek">本周</button>
+    <span id="weekDisplay"></span>
+    <button id="nextWeek">下周 →</button>
+  </nav>
+  <p class="subtitle">「Draco Dormiens Nunquam Titillandus」— 每周独立记录你的魔法修行</p>
+  <section class="week-board" id="weekBoard" aria-label="周一到周日待办清单"></section>
+  <p class="hint">点击任务文字即可编辑；完成后勾选标记为已完成</p>
+</main>
+<script>
+(function () {
+  'use strict';
+  var STORAGE_KEY = 'weekly_todo_board_v2';
+  var days = ['周一','周二','周三','周四','周五','周六','周日'];
+  var board = document.getElementById('weekBoard');
+  var weekDisplay = document.getElementById('weekDisplay');
+  var viewingWeek = weekStart(new Date());
+  var followingCurrentWeek = true;
+  function copyDate(d) { return new Date(d.getFullYear(),d.getMonth(),d.getDate()); }
+  function weekStart(d) { var date=copyDate(d), day=date.getDay() || 7; date.setDate(date.getDate()-day+1); return date; }
+  function addDays(d,n) { var date=copyDate(d); date.setDate(date.getDate()+n); return date; }
+  function key(d) { return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+  function label(d) { return (d.getMonth()+1)+'月'+d.getDate()+'日'; }
+  function load() { try { var saved=JSON.parse(localStorage.getItem(STORAGE_KEY)); return saved && typeof saved==='object' ? saved : {}; } catch(e) { return {}; } }
+  function save(data) { localStorage.setItem(STORAGE_KEY,JSON.stringify(data)); }
+  function tasksFor(data,weekKey,dayIndex) { if (!data[weekKey]) data[weekKey]={}; if (!Array.isArray(data[weekKey][dayIndex])) data[weekKey][dayIndex]=[]; return data[weekKey][dayIndex]; }
+  function render() {
+    var data=load(), weekKey=key(viewingWeek); board.innerHTML=''; weekDisplay.textContent=label(viewingWeek)+' — '+label(addDays(viewingWeek,6));
+    days.forEach(function(day,index) {
+      var tasks=tasksFor(data,weekKey,index), date=addDays(viewingWeek,index), card=document.createElement('article'); card.className='day-card';
+      card.innerHTML='<div class="day-head"><h2 class="day-name">'+day+'<span class="day-date">'+label(date)+'</span></h2><span class="task-count">'+tasks.length+' 项咒语</span></div><ul class="task-list"></ul><div class="add-row"><input class="task-input" aria-label="'+day+'新增待办" placeholder="添加新咒语…" maxlength="120"><button class="add-btn">施放</button></div>';
+      var list=card.querySelector('.task-list'); if (!tasks.length) list.innerHTML='<li class="empty-tip">今日尚无魔法安排</li>';
+      tasks.forEach(function(task) { var item=document.createElement('li'), check=document.createElement('input'), text=document.createElement('span'); item.className='task-item'+(task.done?' done':''); check.type='checkbox'; check.className='task-check'; check.checked=!!task.done; check.setAttribute('aria-label','标记"'+task.text+'"完成'); check.addEventListener('change',function(){ toggle(weekKey,index,task.id); }); text.className='task-text'; text.contentEditable='true'; text.spellcheck=false; text.textContent=task.text; text.setAttribute('aria-label','编辑任务'); text.addEventListener('blur',function(){ updateText(weekKey,index,task.id,text.textContent); }); text.addEventListener('keydown',function(e){ if(e.key==='Enter'){e.preventDefault();text.blur();} }); item.appendChild(check); item.appendChild(text); list.appendChild(item); });
+      var input=card.querySelector('.task-input'); card.querySelector('.add-btn').addEventListener('click',function(){ add(weekKey,index,input); }); input.addEventListener('keydown',function(e){if(e.key==='Enter')add(weekKey,index,input);}); board.appendChild(card);
+    });
+    var art=document.createElement('aside'); art.className='sunday-side-art'; art.setAttribute('aria-label','周日旁边的装饰人物'); art.innerHTML='<video src="dragon-video.webm" autoplay muted loop playsinline></video>'; board.appendChild(art);
+  }
+  function add(weekKey,index,input) { var text=input.value.trim(); if(!text)return; var data=load(); tasksFor(data,weekKey,index).push({id:Date.now()+'_'+Math.random().toString(36).slice(2,7),text:text,done:false}); save(data); render(); }
+  function toggle(weekKey,index,id) { var data=load(); tasksFor(data,weekKey,index).forEach(function(task){if(task.id===id)task.done=!task.done;}); save(data); render(); }
+  function updateText(weekKey,index,id,text) { text=text.trim(); if(!text){render();return;} var data=load(); tasksFor(data,weekKey,index).forEach(function(task){if(task.id===id)task.text=text;}); save(data); render(); }
+  function moveWeek(amount) { viewingWeek=addDays(viewingWeek,amount*7); followingCurrentWeek=false; render(); }
+  document.getElementById('prevWeek').addEventListener('click',function(){moveWeek(-1);}); document.getElementById('nextWeek').addEventListener('click',function(){moveWeek(1);}); document.getElementById('thisWeek').addEventListener('click',function(){viewingWeek=weekStart(new Date());followingCurrentWeek=true;render();});
+  setInterval(function(){var current=weekStart(new Date());if(followingCurrentWeek && key(current)!==key(viewingWeek)){viewingWeek=current;render();}},60000);
+  render();
+}());
+</script>
+</body>
+</html>
